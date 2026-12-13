@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chat with History Sidebar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Toggle for Mobile -->
+        <button id="sidebarToggle" class="sidebar-toggle" aria-label="Toggle Menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <!-- Sidebar for Chat History -->
+        <aside id="sidebar" class="sidebar" aria-label="Chat History Sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fa-solid fa-comments"></i> Chats</h2>
+                <button id="newChatBtn" class="btn-primary" aria-label="Start New Chat">
+                    <i class="fa-solid fa-plus"></i> New Chat
+                </button>
+            </div>
+            
+            <div class="sidebar-search">
+                <input type="text" id="searchInput" placeholder="Search chats..." aria-label="Search chats">
+            </div>
+
+            <div id="chatHistoryList" class="chat-history-list" role="list">
+                <!-- Dynamically populated chat list -->
+            </div>
+
+            <div class="sidebar-footer">
+                <span class="user-info"><i class="fa-solid fa-user-circle"></i> Pro User</span>
+            </div>
+        </aside>
+
+        <!-- Backdrop for mobile sidebar -->
+        <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+        <!-- Main Chat Area -->
+        <main class="chat-main" role="main">
+            <header class="chat-header">
+                <h1 id="currentChatTitle">Select or Start a Chat</h1>
+            </header>
+
+            <div id="chatMessages" class="chat-messages" role="log" aria-live="polite">
+                <div class="welcome-screen">
+                    <i class="fa-solid fa-robot fa-3x"></i>
+                    <h2>Welcome to AI Chat</h2>
+                    <p>Select a chat from the sidebar or click "New Chat" to begin.</p>
+                </div>
+            </div>
+
+            <!-- Toast / Undo Notification Container -->
+            <div id="toastContainer" class="toast-container" aria-live="assertive"></div>
+
+            <form id="chatForm" class="chat-input-form">
+                <div class="input-wrapper">
+                    <textarea id="messageInput" placeholder="Type your message here..." rows="1" aria-label="Type your message"></textarea>
+                    <button type="submit" id="sendBtn" class="btn-send" aria-label="Send Message" disabled>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="input-footer">
+                    <span id="inputError" class="input-error" role="alert"></span>
+                    <span class="char-counter">Shift + Enter for new line</span>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
